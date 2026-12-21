@@ -6,6 +6,17 @@ Part of the **[Open-Source Arena](https://github.com/tarun-km/opensource-arena)*
 
 Status: **Build**: a real gap remains, and this project designs and builds the answer.
 
+## First slice (running now)
+
+The first working slice is the shared **today board**: add family members, add medicines/meals/appointments, tap **Done** to record who did it and when, and get a warning before a second dose is logged too soon. It is a plain web page with no build step, stores everything on the device (localStorage), and works offline once loaded.
+
+```powershell
+npm test          # board logic tests (Node 20+, no dependencies)
+npm start         # serves the app at http://localhost:8080 (needs Python)
+```
+
+Not in this slice yet: sync between phones, reminders, the WhatsApp summary, the PDF care profile, Hindi strings, and the people cards.
+
 ## At a glance
 
 | Metric | Value |

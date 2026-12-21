@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Care Circle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="app-title">Care Circle</h1>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section class="panel">
+      <label for="me"><strong id="who-label">Who are you?</strong></label>
+      <select id="me"></select>
+    </section>
+
+    <section class="panel">
+      <h2 id="board-title" class="visually-hidden">Today</h2>
+      <div id="board" class="board" aria-live="polite"></div>
+    </section>
+
+    <details class="panel">
+      <summary id="person-form-title">Add a family member</summary>
+      <form id="add-person" class="stack">
+        <label for="person-name" id="person-name-label">Name</label>
+        <input id="person-name" name="name" type="text" required autocomplete="off">
+        <button id="person-submit" class="big" type="submit">Add</button>
+      </form>
+    </details>
+
+    <details class="panel">
+      <summary id="item-form-title">Add a medicine, meal or appointment</summary>
+      <form id="add-item" class="stack">
+        <label for="item-title" id="item-title-label">What is it?</label>
+        <input id="item-title" name="title" type="text" required autocomplete="off">
+
+        <label for="item-kind" id="item-kind-label">Type</label>
+        <select id="item-kind" name="kind"></select>
+
+        <label for="item-time" id="item-time-label">Time</label>
+        <input id="item-time" name="time" type="time">
+
+        <label for="item-gap" id="item-gap-label">Minimum minutes between doses (0 = no check)</label>
+        <input id="item-gap" name="gap" type="number" min="0" step="5" value="0">
+
+        <button id="item-submit" class="big" type="submit">Add</button>
+      </form>
+    </details>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
