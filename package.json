@@ -1,13 +1,13 @@
 {
   "name": "care-circle",
-  "version": "0.1.0",
-  "description": "Shared, offline-first family care board: medicines, meals and appointments, with a double-dose guard.",
+  "version": "0.2.0",
+  "description": "Shared, offline-first family care board with a double-dose guard.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/",
-    "start": "python -m http.server 8080"
+    "start": "node server.mjs",
+    "test": "node --test test/core.test.js test/sync.test.js"
   },
   "engines": {
     "node": ">=20"
