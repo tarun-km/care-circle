@@ -6,16 +6,87 @@ Part of the **[Open-Source Arena](https://github.com/tarun-km/opensource-arena)*
 
 Status: **Build**: a real gap remains, and this project designs and builds the answer.
 
-## First slice (running now)
+## MVP (version 0.2, DRAFT)
 
-The first working slice is the shared **today board**: add family members, add medicines/meals/appointments, tap **Done** to record who did it and when, and get a warning before a second dose is logged too soon. It is a plain web page with no build step, stores everything on the device (localStorage), and works offline once loaded.
+| Today | Double-dose guard | After two offline phones meet |
+|---|---|---|
+| ![Today board with 3 of 7 done and the next item](docs/screenshots/1-today.png) | ![A warning that Asha already recorded this medicine](docs/screenshots/2-double-dose-guard.png) | ![A red alert that two people recorded the same dose](docs/screenshots/8-double-dose-after-sync.png) |
 
-```powershell
-npm test          # board logic tests (Node 20+, no dependencies)
-npm start         # serves the app at http://localhost:8080 (needs Python)
+| Visits | People | For the person | About me |
+|---|---|---|---|
+| ![Visits with what to bring and who is going](docs/screenshots/3-visits.png) | ![Cards with faces and names](docs/screenshots/4-people.png) | ![One face, full screen, with a Hear button](docs/screenshots/4b-person-full-screen.png) | ![Hospital page with allergies and how to talk with me](docs/screenshots/5-about-me.png) |
+
+| More | Hindi (DRAFT) | Marathi (DRAFT) | Start |
+|---|---|---|---|
+| ![WhatsApp summary, medicines and settings](docs/screenshots/6-more.png) | ![Today board in Hindi](docs/screenshots/7-today-hi.png) | ![Today board in Marathi](docs/screenshots/7-today-mr.png) | ![Start screen](docs/screenshots/0-start.png) |
+
+### Run the MVP
+
+You need [Node.js](https://nodejs.org) 20 or newer. There is nothing to install.
+
+```
+npm start
 ```
 
-Not in this slice yet: sync between phones, reminders, the WhatsApp summary, the PDF care profile, Hindi strings, and the people cards.
+Open <http://localhost:8080>. For the sample family, press **Look around with sample data** or open
+<http://localhost:8080/?demo=1>. To try two "phones" on one computer, start a care circle, press **More → Invite family**,
+and open the link in a private window.
+
+```
+npm test
+```
+
+The browser check drives the app in Chrome and retakes the screenshots:
+
+```
+npm install --no-save playwright-core axe-core
+node tools/browser-check.mjs
+```
+
+**On real phones** the app needs an https address, because browsers allow encryption only there. Run `server.mjs` on a
+computer you control, behind something that adds https (Caddy, nginx or a tunnel). Settings: `PORT`, `HOST` (default
+`127.0.0.1`) and `DATA_DIR`. The relay has no rate limit, so do not offer it to the public as it is.
+
+### What works
+
+- Today board: medicines, meals and tasks. One tap records who and when. Undo, "not done" with a reason, last 7 days.
+- Double-dose guard: same dose, too soon after the last one, or hours too early. It asks; it never decides.
+- Sharing by link with no account. Data is encrypted on the phone and the server cannot read it.
+- Works offline after the first visit. Two phones that logged the same dose offline both show a red warning later.
+- Duty rota. A late item is raised with the next person every 30 minutes.
+- Visits: what to bring, who is going, and a calendar file with alarms one day and two hours before.
+- Hospital page that prints on one A4 page, people cards with photo and voice, notes, WhatsApp summary, backup file.
+- Private carer check-in that never leaves the phone.
+- English, Hindi and Marathi, three text sizes, read aloud (if the phone has a voice for that language).
+
+### What is mock or DRAFT
+
+- The sample family, their medicines, phone numbers and faces are invented.
+- Hindi and Marathi were machine-written. No native speaker has checked them.
+- No clinician has checked the guard, the check-in questions and advice, or the hospital page.
+
+### Known limits
+
+- **Reminders appear only while the app is open.** A web page cannot ring when it is closed. Use the calendar file for visits.
+- Everyone with the link can see and change everything. There is no way yet to remove a person's access.
+- Data on the phone, and the backup file, are not locked. Use a screen lock.
+- All phones are assumed to be in the same time zone.
+- If two people edit the same visit or medicine while offline, the later edit wins. Dose entries are never lost this way.
+
+### Not built yet
+
+Android app with real alarms, document folder, medicine stock, QR code for the hospital page, more languages, respite
+directory. See the [ranked list](docs/mvp/03-solution.md).
+
+### Testing so far
+
+Automatic tests only: 26 for the rules, encryption and relay, plus the browser check in desktop Chrome at phone sizes
+(contrast, labels, touch targets, overflow). **Not tested** with disabled people, families, attendants, a real screen
+reader, a real phone, Safari or Firefox.
+
+Working notes: [problem](docs/mvp/01-problem.md), [existing products](docs/mvp/02-landscape.md), [solution](docs/mvp/03-solution.md).
+The look follows the spacing, round tiles and single strong accent of the EHR, Veri and Luna case studies by Ron Design Lab;
+no images or assets from them are used.
 
 ## At a glance
 
